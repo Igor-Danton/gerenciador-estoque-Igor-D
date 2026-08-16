@@ -77,3 +77,65 @@ async function carregarDashboard() {
     }
   } catch (e) { aviso(e.message, 'erro'); }
 }
+
+// ============================================================
+// CATEGORIAS
+// ============================================================
+async function carregarCategorias() {
+  try {
+    categoriasCache = await http.get('/categorias');
+    const tbody = document.getElementById('tabela-categorias');
+    if (!categoriasCache.length) {
+      tbody.innerHTML = '<tr><td colspan="3" class="vazio">Nenhuma categoria cadastrada.</td></tr>';
+      return;
+    }
+    tbody.innerHTML = categoriasCache.map(c => `
+      <tr>
+        <td>${c.nome}</td>
+        <td>${c.descricao || '-'}</td>
+        <td class="acoes">
+          <button class="btn btn-pequeno" onclick="abrirFormCategoria(${c.id})">Editar</button>
+          <button class="btn btn-perigo btn-pequeno" onclick="excluirCategoria(${c.id})">Excluir</button>
+        </td>
+      </tr>`).join('');
+  } catch (e) { aviso(e.message, 'erro'); }
+}
+
+function abrirFormCategoria(id = null) {
+  modalTipo = 'categoria'; modalId = id;
+  const cat = id ? categoriasCache.find(c => c.id === id) : {};
+  abrirModal(id ? 'Editar categoria' : 'Nova categoria', `
+    <div class="form-linha">
+      <label>Nome *</label>
+      <input id="f-nome" value="${cat.nome || ''}">
+    </div>
+    <div class="form-linha">
+      <label>Descricao</label>
+      <input id="f-descricao" value="${cat.descricao || ''}">
+    </div>
+  `);
+}
+
+async function salvarCategoria() {
+  const corpo = {
+    nome: document.getElementById('f-nome').value.trim(),
+    descricao: document.getElementById('f-descricao').value.trim()
+  };
+  if (!corpo.nome) return aviso('Informe o nome da categoria.', 'erro');
+
+  if (modalId) await http.put('/categorias/' + modalId, corpo);
+  else await http.post('/categorias', corpo);
+
+  fecharModal();
+  aviso('Categoria salva com sucesso.');
+  carregarCategorias();
+}
+
+async function excluirCategoria(id) {
+  if (!confirm('Excluir esta categoria?')) return;
+  try {
+    await http.del('/categorias/' + id);
+    aviso('Categoria excluida.');
+    carregarCategorias();
+  } catch (e) { aviso(e.message, 'erro'); }
+}
