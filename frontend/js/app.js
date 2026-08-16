@@ -232,3 +232,98 @@ async function excluirProduto(id) {
     carregarProdutos();
   } catch (e) { aviso(e.message, 'erro'); }
 }
+
+// ============================================================
+// MOVIMENTACOES
+// ============================================================
+async function carregarMovimentacoes() {
+  try {
+    const lista = await http.get('/movimentacoes');
+    const tbody = document.getElementById('tabela-movimentacoes');
+    if (!lista.length) {
+      tbody.innerHTML = '<tr><td colspan="7" class="vazio">Nenhuma movimentacao registrada.</td></tr>';
+      return;
+    }
+    tbody.innerHTML = lista.map(m => `
+      <tr>
+        <td>${new Date(m.criado_em).toLocaleString('pt-BR')}</td>
+        <td>${m.produto_nome}</td>
+        <td><span class="tag ${m.tipo === 'ENTRADA' ? 'tag-entrada' : 'tag-saida'}">${m.tipo}</span></td>
+        <td>${m.quantidade}</td>
+        <td>${m.usuario_nome}</td>
+        <td>${m.observacao || '-'}</td>
+        <td class="acoes">
+          <button class="btn btn-perigo btn-pequeno" onclick="excluirMovimentacao(${m.id})">Excluir</button>
+        </td>
+      </tr>`).join('');
+  } catch (e) { aviso(e.message, 'erro'); }
+}
+
+async function abrirFormMovimentacao() {
+  modalTipo = 'movimentacao'; modalId = null;
+
+  if (!produtosCache.length) produtosCache = await http.get('/produtos');
+
+  const opcoes = produtosCache.map(p =>
+    `<option value="${p.id}">${p.nome} (estoque: ${p.quantidade})</option>`
+  ).join('');
+
+  abrirModal('Nova movimentacao', `
+    <div class="form-linha">
+      <label>Produto *</label>
+      <select id="f-produto">${opcoes}</select>
+    </div>
+    <div class="form-linha">
+      <label>Tipo *</label>
+      <select id="f-tipo">
+        <option value="ENTRADA">ENTRADA</option>
+        <option value="SAIDA">SAIDA</option>
+      </select>
+    </div>
+    <div class="form-linha">
+      <label>Quantidade *</label>
+      <input id="f-quantidade" type="number" min="1" value="1">
+    </div>
+    <div class="form-linha">
+      <label>Observacao</label>
+      <input id="f-observacao">
+    </div>
+  `);
+}
+
+async function salvarMovimentacao() {
+  const corpo = {
+    produto_id: Number(document.getElementById('f-produto').value),
+    tipo: document.getElementById('f-tipo').value,
+    quantidade: Number(document.getElementById('f-quantidade').value),
+    observacao: document.getElementById('f-observacao').value.trim()
+  };
+  if (!corpo.produto_id) return aviso('Selecione um produto.', 'erro');
+  if (!corpo.quantidade || corpo.quantidade <= 0) return aviso('Quantidade invalida.', 'erro');
+
+  await http.post('/movimentacoes', corpo);
+  fecharModal();
+  aviso('Movimentacao registrada.');
+  carregarMovimentacoes();
+}
+
+async function excluirMovimentacao(id) {
+  if (!confirm('Excluir esta movimentacao?')) return;
+  try {
+    await http.del('/movimentacoes/' + id);
+    aviso('Movimentacao excluida.');
+    carregarMovimentacoes();
+  } catch (e) { aviso(e.message, 'erro'); }
+}
+
+// ---------- Despacha o "Salvar" do modal ----------
+async function salvarModal() {
+  try {
+    if (modalTipo === 'categoria') await salvarCategoria();
+    else if (modalTipo === 'produto') await salvarProduto();
+    else if (modalTipo === 'movimentacao') await salvarMovimentacao();
+  } catch (e) { aviso(e.message, 'erro'); }
+}
+
+// ---------- Inicio ----------
+carregarDashboard();
