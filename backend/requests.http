@@ -1,0 +1,75 @@
+### Arquivo de testes da API (usar com a extensao REST Client ou Thunder Client)
+### Ajuste a variavel abaixo se mudar a porta no .env
+
+@baseUrl = http://localhost:3000
+@token = COLE_AQUI_O_TOKEN_APOS_O_LOGIN
+
+### Verifica se a API esta no ar
+GET {{baseUrl}}/
+
+### Cadastro de usuario
+POST {{baseUrl}}/auth/registrar
+Content-Type: application/json
+
+{
+  "nome": "Usuario Teste",
+  "email": "teste@estoque.com",
+  "senha": "123456"
+}
+
+### Login (copie o token da resposta para a variavel @token acima)
+POST {{baseUrl}}/auth/login
+Content-Type: application/json
+
+{
+  "email": "admin@estoque.com",
+  "senha": "123456"
+}
+
+### Listar categorias
+GET {{baseUrl}}/categorias
+Authorization: Bearer {{token}}
+
+### Criar categoria
+POST {{baseUrl}}/categorias
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "nome": "Eletronicos",
+  "descricao": "Produtos eletronicos em geral"
+}
+
+### Listar produtos
+GET {{baseUrl}}/produtos
+Authorization: Bearer {{token}}
+
+### Criar produto
+POST {{baseUrl}}/produtos
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "nome": "Mouse sem fio",
+  "descricao": "Mouse otico USB",
+  "preco": 39.90,
+  "quantidade": 30,
+  "estoque_minimo": 5,
+  "categoria_id": 1
+}
+
+### Registrar movimentacao (entrada)
+POST {{baseUrl}}/movimentacoes
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "produto_id": 1,
+  "tipo": "ENTRADA",
+  "quantidade": 10,
+  "observacao": "Reposicao de teste"
+}
+
+### Resumo da dashboard
+GET {{baseUrl}}/movimentacoes/dashboard
+Authorization: Bearer {{token}}
