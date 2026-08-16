@@ -139,3 +139,96 @@ async function excluirCategoria(id) {
     carregarCategorias();
   } catch (e) { aviso(e.message, 'erro'); }
 }
+
+// ============================================================
+// PRODUTOS
+// ============================================================
+async function carregarProdutos() {
+  try {
+    produtosCache = await http.get('/produtos');
+    const tbody = document.getElementById('tabela-produtos');
+    if (!produtosCache.length) {
+      tbody.innerHTML = '<tr><td colspan="6" class="vazio">Nenhum produto cadastrado.</td></tr>';
+      return;
+    }
+    tbody.innerHTML = produtosCache.map(p => `
+      <tr>
+        <td>${p.nome}</td>
+        <td>${p.categoria_nome}</td>
+        <td>${moeda(p.preco)}</td>
+        <td>${p.quantidade} ${p.quantidade <= p.estoque_minimo ? '<span class="tag tag-baixo">baixo</span>' : ''}</td>
+        <td>${p.estoque_minimo}</td>
+        <td class="acoes">
+          <button class="btn btn-pequeno" onclick="abrirFormProduto(${p.id})">Editar</button>
+          <button class="btn btn-perigo btn-pequeno" onclick="excluirProduto(${p.id})">Excluir</button>
+        </td>
+      </tr>`).join('');
+  } catch (e) { aviso(e.message, 'erro'); }
+}
+
+async function abrirFormProduto(id = null) {
+  modalTipo = 'produto'; modalId = id;
+
+  if (!categoriasCache.length) categoriasCache = await http.get('/categorias');
+
+  const p = id ? produtosCache.find(x => x.id === id) : {};
+  const opcoes = categoriasCache.map(c =>
+    `<option value="${c.id}" ${p.categoria_id === c.id ? 'selected' : ''}>${c.nome}</option>`
+  ).join('');
+
+  abrirModal(id ? 'Editar produto' : 'Novo produto', `
+    <div class="form-linha">
+      <label>Nome *</label>
+      <input id="f-nome" value="${p.nome || ''}">
+    </div>
+    <div class="form-linha">
+      <label>Descricao</label>
+      <input id="f-descricao" value="${p.descricao || ''}">
+    </div>
+    <div class="form-linha">
+      <label>Categoria *</label>
+      <select id="f-categoria">${opcoes}</select>
+    </div>
+    <div class="form-linha">
+      <label>Preco (R$) *</label>
+      <input id="f-preco" type="number" step="0.01" min="0" value="${p.preco || 0}">
+    </div>
+    <div class="form-linha">
+      <label>Quantidade inicial *</label>
+      <input id="f-quantidade" type="number" min="0" value="${p.quantidade || 0}">
+    </div>
+    <div class="form-linha">
+      <label>Estoque minimo *</label>
+      <input id="f-minimo" type="number" min="0" value="${p.estoque_minimo || 0}">
+    </div>
+  `);
+}
+
+async function salvarProduto() {
+  const corpo = {
+    nome: document.getElementById('f-nome').value.trim(),
+    descricao: document.getElementById('f-descricao').value.trim(),
+    categoria_id: Number(document.getElementById('f-categoria').value),
+    preco: Number(document.getElementById('f-preco').value),
+    quantidade: Number(document.getElementById('f-quantidade').value),
+    estoque_minimo: Number(document.getElementById('f-minimo').value)
+  };
+  if (!corpo.nome) return aviso('Informe o nome do produto.', 'erro');
+  if (!corpo.categoria_id) return aviso('Selecione uma categoria.', 'erro');
+
+  if (modalId) await http.put('/produtos/' + modalId, corpo);
+  else await http.post('/produtos', corpo);
+
+  fecharModal();
+  aviso('Produto salvo com sucesso.');
+  carregarProdutos();
+}
+
+async function excluirProduto(id) {
+  if (!confirm('Excluir este produto?')) return;
+  try {
+    await http.del('/produtos/' + id);
+    aviso('Produto excluido.');
+    carregarProdutos();
+  } catch (e) { aviso(e.message, 'erro'); }
+}
