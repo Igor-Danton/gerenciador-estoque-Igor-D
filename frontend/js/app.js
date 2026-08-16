@@ -51,3 +51,29 @@ function fecharModal() {
 function moeda(v) {
   return Number(v).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
 }
+
+// ============================================================
+// DASHBOARD
+// ============================================================
+async function carregarDashboard() {
+  try {
+    const d = await http.get('/movimentacoes/dashboard');
+    document.getElementById('c-produtos').textContent = d.total_produtos;
+    document.getElementById('c-categorias').textContent = d.total_categorias;
+    document.getElementById('c-itens').textContent = d.itens_em_estoque;
+    document.getElementById('c-valor').textContent = moeda(d.valor_total_estoque);
+
+    const tbody = document.getElementById('tabela-alertas');
+    if (!d.produtos_abaixo_minimo.length) {
+      tbody.innerHTML = '<tr><td colspan="4" class="vazio">Nenhum produto abaixo do minimo. 👍</td></tr>';
+    } else {
+      tbody.innerHTML = d.produtos_abaixo_minimo.map(p => `
+        <tr>
+          <td>${p.nome}</td>
+          <td>${p.quantidade}</td>
+          <td>${p.estoque_minimo}</td>
+          <td><span class="tag tag-baixo">Repor</span></td>
+        </tr>`).join('');
+    }
+  } catch (e) { aviso(e.message, 'erro'); }
+}
