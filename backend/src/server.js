@@ -1,12 +1,9 @@
-// Ponto de entrada: sobe o servidor HTTP.
-
 require('dotenv').config();
 const app = require('./app');
 const pool = require('./config/db');
 
 const PORT = process.env.PORT || 3000;
 
-// Testa a conexao com o banco ANTES de dizer que esta tudo pronto.
 async function checarBanco() {
   try {
     const conn = await pool.getConnection();
@@ -35,7 +32,6 @@ const servidor = app.listen(PORT, async () => {
   await checarBanco();
 });
 
-// Mensagem amigavel quando a porta ja esta em uso (evita o stack trace).
 servidor.on('error', (e) => {
   if (e.code === 'EADDRINUSE') {
     console.error('\n=========================================================');

@@ -1,5 +1,3 @@
-// Controller da entidade Movimentacao e da dashboard.
-
 const service = require('../services/movimentacaoService');
 
 async function listar(req, res, next) {
@@ -9,7 +7,6 @@ async function listar(req, res, next) {
 
 async function criar(req, res, next) {
   try {
-    // usuario_id vem do token (req.usuario), definido pelo middleware auth.
     const dados = { ...req.body, usuario_id: req.usuario.id };
     const nova = await service.criar(dados);
     res.status(201).json(nova);

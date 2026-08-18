@@ -1,6 +1,3 @@
-// Regras de negocio de autenticacao: cadastro e login.
-// Aqui a senha e criptografada (bcrypt) e o token JWT e gerado.
-
 const bcrypt = require('bcryptjs');
 const jwt = require('jsonwebtoken');
 const usuarioModel = require('../models/usuarioModel');

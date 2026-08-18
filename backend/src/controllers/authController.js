@@ -1,6 +1,3 @@
-// Controller de autenticacao. Recebe a requisicao, chama o service
-// e devolve a resposta. Erros sao repassados ao errorHandler via next().
-
 const authService = require('../services/authService');
 
 async function registrar(req, res, next) {

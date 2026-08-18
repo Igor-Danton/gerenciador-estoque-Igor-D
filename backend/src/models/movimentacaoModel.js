@@ -1,5 +1,3 @@
-// Camada de acesso a dados (MODEL) da entidade Movimentacao.
-
 const pool = require('../config/db');
 
 async function listar() {
@@ -40,7 +38,6 @@ async function excluir(id) {
   return r.affectedRows > 0;
 }
 
-// Usada pela dashboard: totais gerais do estoque.
 async function resumo() {
   const [[totProdutos]] = await pool.query('SELECT COUNT(*) AS total FROM produtos');
   const [[totCategorias]] = await pool.query('SELECT COUNT(*) AS total FROM categorias');

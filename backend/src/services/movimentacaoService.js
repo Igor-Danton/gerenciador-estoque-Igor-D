@@ -1,6 +1,3 @@
-// Regras de negocio da entidade Movimentacao.
-// Ao registrar uma ENTRADA ou SAIDA, o saldo do produto e atualizado.
-
 const movModel = require('../models/movimentacaoModel');
 const produtoModel = require('../models/produtoModel');
 

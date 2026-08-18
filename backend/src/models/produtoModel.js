@@ -1,6 +1,3 @@
-// Camada de acesso a dados (MODEL) da entidade Produto.
-// O JOIN traz tambem o nome da categoria para facilitar a exibicao.
-
 const pool = require('../config/db');
 
 async function listar() {

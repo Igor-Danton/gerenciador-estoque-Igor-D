@@ -1,5 +1,3 @@
-// Controller da entidade Produto (CRUD completo).
-
 const service = require('../services/produtoService');
 
 async function listar(req, res, next) {

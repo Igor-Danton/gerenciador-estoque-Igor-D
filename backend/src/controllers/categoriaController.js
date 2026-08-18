@@ -1,5 +1,3 @@
-// Controller da entidade Categoria (CRUD completo).
-
 const service = require('../services/categoriaService');
 
 async function listar(req, res, next) {

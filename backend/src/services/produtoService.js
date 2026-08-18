@@ -1,5 +1,3 @@
-// Regras de negocio da entidade Produto.
-
 const produtoModel = require('../models/produtoModel');
 const categoriaModel = require('../models/categoriaModel');
 

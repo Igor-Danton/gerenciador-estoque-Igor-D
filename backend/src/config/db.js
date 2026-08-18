@@ -1,7 +1,3 @@
-// Conexao com o banco MySQL usando um pool de conexoes.
-// O pool reaproveita conexoes, o que e mais eficiente que abrir
-// uma nova a cada requisicao.
-
 const mysql = require('mysql2/promise');
 require('dotenv').config();
 

@@ -1,5 +1,3 @@
-// Camada de acesso a dados (MODEL) da entidade Categoria.
-
 const pool = require('../config/db');
 
 async function listar() {

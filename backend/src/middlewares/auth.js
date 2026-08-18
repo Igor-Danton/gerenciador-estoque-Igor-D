@@ -1,7 +1,3 @@
-// Middleware de autenticacao.
-// Le o cabecalho "Authorization: Bearer <token>", valida o JWT e,
-// se estiver ok, coloca os dados do usuario em req.usuario.
-
 const jwt = require('jsonwebtoken');
 
 function autenticar(req, res, next) {
@@ -14,7 +10,7 @@ function autenticar(req, res, next) {
 
   try {
     const dados = jwt.verify(token, process.env.JWT_SECRET);
-    req.usuario = dados; // { id, nome, email }
+    req.usuario = dados;
     next();
   } catch (e) {
     return res.status(401).json({ erro: 'Token invalido ou expirado.' });

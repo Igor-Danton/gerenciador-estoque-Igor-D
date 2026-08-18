@@ -1,6 +1,3 @@
-// Camada de acesso a dados (MODEL) da entidade Usuario.
-// Aqui ficam APENAS as consultas SQL. Nenhuma regra de negocio.
-
 const pool = require('../config/db');
 
 async function buscarPorEmail(email) {
@@ -8,7 +5,7 @@ async function buscarPorEmail(email) {
     'SELECT * FROM usuarios WHERE email = ?',
     [email]
   );
-  return linhas[0]; // undefined se nao achar
+  return linhas[0];
 }
 
 async function buscarPorId(id) {

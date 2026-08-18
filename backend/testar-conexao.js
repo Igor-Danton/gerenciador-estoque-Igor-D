@@ -1,8 +1,3 @@
-// ============================================================
-// Script de diagnostico da conexao com o MySQL.
-// Rode com: node testar-conexao.js
-// ============================================================
-
 require('dotenv').config();
 const mysql = require('mysql2/promise');
 

@@ -1,5 +1,3 @@
-// Regras de negocio da entidade Categoria.
-
 const categoriaModel = require('../models/categoriaModel');
 
 function validar({ nome }) {
