@@ -36,8 +36,8 @@ Authorization: Bearer {{token}}
 Content-Type: application/json
 
 {
-  "nome": "Eletronicos",
-  "descricao": "Produtos eletronicos em geral"
+  "nome": "Cadeiras Gamer",
+  "descricao": "Cadeiras ergonomicas para setup gamer"
 }
 
 ### Listar produtos
@@ -50,12 +50,12 @@ Authorization: Bearer {{token}}
 Content-Type: application/json
 
 {
-  "nome": "Mouse sem fio",
-  "descricao": "Mouse otico USB",
-  "preco": 39.90,
+  "nome": "Mouse Gamer Sem Fio",
+  "descricao": "Mouse otico gamer com sensor de alta precisao",
+  "preco": 189.90,
   "quantidade": 30,
   "estoque_minimo": 5,
-  "categoria_id": 1
+  "categoria_id": 3
 }
 
 ### Registrar movimentacao (entrada)
