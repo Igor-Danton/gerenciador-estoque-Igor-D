@@ -37,7 +37,7 @@ controle-estoque/
 ### 1. Banco de dados
 Abra o MySQL Workbench, conecte no servidor local e execute, nesta ordem:
 1. `database/schema.sql` — cria o banco `controle_estoque` e as tabelas.
-2. `database/seed.sql` — insere dados de exemplo (usuário `admin@estoque.com` / senha `123456`).
+2. `database/seed.sql` — insere dados de exemplo de uma loja gamer (consoles, placas de vídeo, periféricos e jogos), com usuário `admin@estoque.com` / senha `123456`.
 
 ### 2. Back-end
 ```bash
