@@ -1,18 +1,9 @@
--- ============================================================
--- Sistema de Controle de Estoque - Projeto Integrador
--- Script de criacao do banco de dados (MySQL)
--- Modelagem normalizada ate a 3FN
--- ============================================================
-
 DROP DATABASE IF EXISTS controle_estoque;
 CREATE DATABASE controle_estoque
   CHARACTER SET utf8mb4
   COLLATE utf8mb4_unicode_ci;
 USE controle_estoque;
 
--- ------------------------------------------------------------
--- Tabela: usuarios
--- ------------------------------------------------------------
 CREATE TABLE usuarios (
   id INT AUTO_INCREMENT PRIMARY KEY,
   nome VARCHAR(100) NOT NULL,
@@ -21,9 +12,6 @@ CREATE TABLE usuarios (
   criado_em DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP
 ) ENGINE=InnoDB;
 
--- ------------------------------------------------------------
--- Tabela: categorias
--- ------------------------------------------------------------
 CREATE TABLE categorias (
   id INT AUTO_INCREMENT PRIMARY KEY,
   nome VARCHAR(80) NOT NULL UNIQUE,
@@ -31,9 +19,6 @@ CREATE TABLE categorias (
   criado_em DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP
 ) ENGINE=InnoDB;
 
--- ------------------------------------------------------------
--- Tabela: produtos
--- ------------------------------------------------------------
 CREATE TABLE produtos (
   id INT AUTO_INCREMENT PRIMARY KEY,
   nome VARCHAR(120) NOT NULL,
@@ -49,9 +34,6 @@ CREATE TABLE produtos (
     ON DELETE RESTRICT
 ) ENGINE=InnoDB;
 
--- ------------------------------------------------------------
--- Tabela: movimentacoes
--- ------------------------------------------------------------
 CREATE TABLE movimentacoes (
   id INT AUTO_INCREMENT PRIMARY KEY,
   produto_id INT NOT NULL,
