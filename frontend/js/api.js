@@ -1,6 +1,3 @@
-// Camada de comunicacao com a API.
-// Centraliza o fetch, adiciona o token JWT e trata erros.
-
 function salvarToken(token) { localStorage.setItem('token', token); }
 function pegarToken() { return localStorage.getItem('token'); }
 function salvarUsuario(u) { localStorage.setItem('usuario', JSON.stringify(u)); }
@@ -14,7 +11,6 @@ function sair() {
   window.location.href = 'index.html';
 }
 
-// Funcao generica de requisicao.
 async function api(caminho, opcoes = {}) {
   const config = {
     headers: { 'Content-Type': 'application/json' },
